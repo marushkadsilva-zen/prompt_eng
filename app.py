@@ -24,23 +24,33 @@ Enter choice:
 )
 
 if mode == "1":
-    result = zero_shot_refine(user_prompt)
+    refined, answer = zero_shot_refine(user_prompt)
 
 elif mode == "2":
-    result = few_shot_refine(user_prompt)
+    refined, answer = few_shot_refine(user_prompt)
 
 elif mode == "3":
-    result = cot_refine(user_prompt)
+    refined, answer = cot_refine(user_prompt)
 
 elif mode == "4":
-    result = role_prompt_refine(user_prompt)
+    refined, answer = role_prompt_refine(user_prompt)
 
 elif mode == "5":
-    result = structured_refine(user_prompt)
+    refined, answer = structured_refine(user_prompt)
 
 else:
     print("Invalid option")
     exit()
 
-print("\nRefined Prompt:\n")
-print(result)
+
+print("\n-------------------------------")
+print("Original Prompt:")
+print(user_prompt)
+
+print("\nRefined Prompt:")
+print(refined)
+
+print("\nLLM Output:")
+print(answer)
+
+print("\n-------------------------------")

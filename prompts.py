@@ -1,57 +1,51 @@
 from langchain_core.prompts import PromptTemplate
 
-# ZERO SHOT PROMPT
-zero_shot_template = PromptTemplate(
-    input_variables=["user_prompt"],
-    template="""
-You are a prompt engineering expert.
 
-Refine the following user prompt so that an AI model gives a better answer.
+zero_shot_template = PromptTemplate.from_template(
+"""
+You are an expert prompt engineer.
 
-User Prompt:
+Rewrite the following prompt so that an AI gives a clearer and better answer.
+
+Prompt:
 {user_prompt}
 
 Return only the improved prompt.
 """
 )
 
-# ROLE PROMPTING
-role_prompt_template = PromptTemplate(
-    input_variables=["user_prompt"],
-    template="""
-You are an expert AI tutor.
 
-Improve the following prompt so that it becomes clearer, more detailed, and structured.
-
-Prompt:
-{user_prompt}
-
-Return the improved prompt.
+cot_template = PromptTemplate.from_template(
 """
-)
-
-# CHAIN OF THOUGHT
-cot_template = PromptTemplate(
-    input_variables=["user_prompt"],
-    template="""
 You are a prompt engineer.
 
-Improve the prompt below and ensure the AI will reason step by step.
+Rewrite the prompt so that the AI answers step-by-step.
 
 Prompt:
 {user_prompt}
 
-Refined Prompt:
+Improved Prompt:
 """
 )
 
-# STRUCTURED PROMPTING
-structured_template = PromptTemplate(
-    input_variables=["user_prompt"],
-    template="""
-You are an AI prompt optimizer.
 
-Rewrite the prompt with the following structure:
+role_prompt_template = PromptTemplate.from_template(
+"""
+You are an expert teacher.
+
+Rewrite the following prompt so the AI provides a clear and detailed explanation.
+
+Prompt:
+{user_prompt}
+
+Improved Prompt:
+"""
+)
+
+
+structured_template = PromptTemplate.from_template(
+"""
+Rewrite the prompt in structured format.
 
 Task:
 Context:
